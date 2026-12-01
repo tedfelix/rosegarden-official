@@ -1350,7 +1350,7 @@ NotationScene::segmentRemoved(const Composition *comp, Segment *segment)
     // segment and add to staffsToDelete.
     for (NotationStaff *staff : m_staffs) {
         Segment *sseg = &staff->getSegment();
-        if (sseg->isLinkedTo(segment)) {
+        if (sseg->isLinkedTo(segment)  &&  sseg->isTmp()) {
             staffsToDelete.insert(staff);
             RG_DEBUG << "segmentRemoved linked" << staff << segment << sseg <<
                 sseg->isTmp() << sseg->isLinkedTo(segment) <<
