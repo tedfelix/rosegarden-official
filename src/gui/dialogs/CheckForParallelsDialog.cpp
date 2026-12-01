@@ -273,7 +273,7 @@ CheckForParallelsDialog::updateSegments()
     SegmentStaffLink l;
     segmentStaffLinkList.clear();
 
-    std::vector<NotationStaff *> *staff = notationScene->getStaffs();
+    const std::vector<NotationStaff *> *staff = notationScene->getStaffs();
 
     unsigned int numberOfStaves = staff->size();
 

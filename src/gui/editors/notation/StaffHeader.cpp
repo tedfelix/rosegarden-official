@@ -194,7 +194,7 @@ StaffHeader::StaffHeader(HeadersGroup *group,
 
     // Sort segments by position on the track
     m_segments.clear();
-    std::vector<NotationStaff *> *staffs = m_scene->getStaffs();
+    const std::vector<NotationStaff *> *staffs = m_scene->getStaffs();
     for (size_t i = 0; i < staffs->size(); i++) {
 
         NotationStaff *notationStaff = (*staffs)[i];
@@ -605,7 +605,7 @@ StaffHeader::lookAtStaff(double x, int maxWidth)
     Composition *comp = m_headersGroup->getComposition();
     Track *track = comp->getTrackById(m_track);
     int trackPos = comp->getTrackPositionById(m_track);
-    std::vector<NotationStaff *> *staffs = m_scene->getStaffs();
+    const std::vector<NotationStaff *> *staffs = m_scene->getStaffs();
 
     int status = 0;
     for (size_t i = 0; i < staffs->size(); i++) {

@@ -15,7 +15,7 @@
     COPYING included with this distribution for more information.
 */
 
-#define RG_NO_DEBUG_PRINT 1
+#define RG_NO_DEBUG_PRINT
 
 #include "NotationScene.h"
 
@@ -296,6 +296,7 @@ void
 NotationScene::setStaffs(RosegardenDocument *document,
                           vector<Segment *> segments)
 {
+    RG_DEBUG << "setStaffs():" << segments.size() << "segments";
 
     if (m_document && document != m_document) {
         m_document->getComposition().removeObserver(this);
@@ -1310,7 +1311,7 @@ NotationScene::dumpVectors()
 void
 NotationScene::segmentRemoved(const Composition *comp, Segment *segment)
 {
-    NOTATION_DEBUG << "NotationScene::segmentRemoved(" << comp << "," << segment << ")";
+    RG_DEBUG << "segmentRemoved(" << comp << "," << segment << ")";
 
     if (!m_document)
         return;
@@ -1350,11 +1351,15 @@ NotationScene::segmentRemoved(const Composition *comp, Segment *segment)
     // segment and add to staffsToDelete.
     for (NotationStaff *staff : m_staffs) {
         Segment *sseg = &staff->getSegment();
+        // We can only delete staffs attached to temporary linked (repeat)
+        // segments.  Deleting real linked segments is over-stepping.
         if (sseg->isLinkedTo(segment)  &&  sseg->isTmp()) {
             staffsToDelete.insert(staff);
-            RG_DEBUG << "segmentRemoved linked" << staff << segment << sseg <<
-                sseg->isTmp() << sseg->isLinkedTo(segment) <<
-                staffsToDelete.size();
+            RG_DEBUG << "segmentRemoved()" << staff << "is linked to" << segment;
+            RG_DEBUG << "    Staff segment" << sseg;
+            RG_DEBUG << "    Staff segment is temp:" << sseg->isTmp();
+            RG_DEBUG << "    Staff segment is linked to segment being deleted" << sseg->isLinkedTo(segment);
+            RG_DEBUG << "    staffsToDelete size:" << staffsToDelete.size();
         }
     }
 
@@ -1365,10 +1370,12 @@ NotationScene::segmentRemoved(const Composition *comp, Segment *segment)
     // the whole scene is going to be deleted then restored (from
     // NotationView) and to continue processing at best is useless and
     // at the worst may cause a crash when the segment is deleted.
+    // ??? When do we reconnect?
     disconnect(CommandHistory::getInstance(),
                    &CommandHistory::commandExecuted,
                this, &NotationScene::slotCommandExecuted);
     // Useful ???
+    // ??? When do we re-enable?
     suspendLayoutUpdates();
 
     // All will be deleted?  Indicate empty.
@@ -1411,6 +1418,8 @@ NotationScene::segmentRemoved(const Composition *comp, Segment *segment)
     // Redo the layouts so that there aren't any stray pointers
     // to the removed staff.
     layout(nullptr, 0, 0);
+
+    //dumpStaffs();
 }
 
 void
@@ -1567,8 +1576,12 @@ NotationScene::trackChanged(const Composition *c, Track *t)
 void
 NotationScene::positionStaffs()
 {
-    NOTATION_DEBUG << "NotationView::positionStaffs";
-    if (m_staffs.empty()) return;
+    RG_DEBUG << "positionStaffs() :" << m_staffs.size() << "staff(s)";
+
+    if (m_staffs.empty())
+        return;
+
+    //dumpStaffs();
 
     QSettings settings;
     settings.beginGroup(NotationViewConfigGroup);
@@ -1684,21 +1697,25 @@ NotationScene::positionStaffs()
 
         m_trackHeights.clear();
 
-        for (unsigned int i = 0; i < m_staffs.size(); ++i) {
+        // For each NotationStaff...
+        for (NotationStaff *notationStaff : m_staffs) {
 
-            m_staffs[i]->setLegerLineCount(legerLines);
-
-            int height = m_staffs[i]->getHeightOfRow();
-            Segment &segment = m_staffs[i]->getSegment();
-            TrackId trackId = segment.getTrack();
+            Segment &segment = notationStaff->getSegment();
             Composition *composition = segment.getComposition();
-            Q_ASSERT(composition);
+            // NotationStaff's Segment is detached.  All bets are off.  The
+            // rest of the code can't handle this situation.
+            Q_ASSERT_X(composition, __FUNCTION__,
+                       "NotationStaff cannot have a detached Segment.");
+
+            notationStaff->setLegerLineCount(legerLines);
+
+            int height = notationStaff->getHeightOfRow();
+            TrackId trackId = segment.getTrack();
             Track *track = composition->getTrackById(trackId);
-
             if (!track)
-                continue; // This Should Not Happen, My Friend
+                continue;
 
-            int trackPosition = track->getPosition();
+            const int trackPosition = track->getPosition();
 
             TrackIntMap::iterator hi = m_trackHeights.find(trackPosition);
             if (hi == m_trackHeights.end()) {
@@ -1818,15 +1835,15 @@ NotationScene::positionStaffs()
         topGutter = m_notePixmapFactory->getLineSpacing() * 2;
     }
 
+    // For each NotationStaff...
     for (unsigned int i = 0; i < m_staffs.size(); ++i) {
 
-        TrackId trackId = m_staffs[i]->getSegment().getTrack();
+        const TrackId trackId = m_staffs[i]->getSegment().getTrack();
         Track *track =
             m_staffs[i]->getSegment().getComposition()->
             getTrackById(trackId);
-
         if (!track)
-            continue; // Once Again, My Friend, You Should Never See Me Here
+            continue;
 
         int trackPosition = track->getPosition();
 
@@ -2393,6 +2410,18 @@ void NotationScene::setExtraPreviewEvents(const EventWithSegmentMap& events)
         }
     }
     m_additionalPreviewEvents = events;
+}
+
+// DEBUG
+void NotationScene::dumpStaffs()
+{
+    RG_DEBUG << "dumpStaffs() :" << m_staffs.size() << "staff(s)";
+
+    for (NotationStaff *notationStaff : m_staffs) {
+        Segment &segment = notationStaff->getSegment();
+        Composition *composition = segment.getComposition();
+        RG_DEBUG << "  Track ID:" << segment.getTrack() << "Detached:" << (composition == nullptr);
+    }
 }
 
 #if 0
