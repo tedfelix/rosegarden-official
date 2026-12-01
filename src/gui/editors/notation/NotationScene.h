@@ -66,6 +66,7 @@ public:
     void setNotationWidget(NotationWidget *w);
     void setStaffs(RosegardenDocument *document, std::vector<Segment *> segments);
 
+    // ??? rename: createRepeats()
     void createClonesFromRepeatedSegments();
 
     const std::vector<NotationStaff *> *getStaffs() const  { return &m_staffs; }
@@ -318,6 +319,9 @@ private:
     /// Segments we are displaying.
     std::vector<Segment *> m_externalSegments; // I do not own these
     /// Repeated segments.
+    /**
+     * ??? rename: m_repeats
+     */
     std::vector<Segment *> m_clones; // I own these
     /// The concatenation of m_clones and m_externalSegments.
     std::vector<Segment *> m_segments;

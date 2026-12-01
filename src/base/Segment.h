@@ -888,16 +888,19 @@ public:
     void setLinkTransposeParams(LinkTransposeParams params) {
                                               m_linkTransposeParams = params; }
 
+    /// Set the segment as a Notation repeat.
     /**
-     * Set the segment as a temporary one.
-     * A temporary segment is always linked to some "real segment" and is not
-     * known from the composition. Such a segment is only intended to
+     * A Notation repeat segment is always linked to some "real segment" and is
+     * not known from the composition.  Such a segment is only intended to
      * live inside one view.
+     *
+     * ??? rename: setNotationRepeat()
      */
     void setTmp();
 
+    /// Is the segment a Notation repeat?
     /**
-     * Report if the segment is "tmp"
+     * ??? rename: isNotationRepeat()
      */
     bool isTmp() const { return m_isTmp; }
 
@@ -1088,6 +1091,7 @@ private:
     // Linked segments
     SegmentLinker *m_segmentLinker;
     LinkTransposeParams m_linkTransposeParams;
+    // ??? rename: m_isNotationRepeat
     bool m_isTmp;      // Mark a segment (must be a link) as temporary
 
     /**
