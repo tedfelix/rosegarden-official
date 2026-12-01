@@ -13957,7 +13957,7 @@ Le périphérique de destinaion a déjà une banque pour
     <message>
         <location line="+29"/>
         <source>New JACK Transport Logic (experimental)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nouvelle logique du &quot;transport&quot; JACK (expérimental)</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -16899,7 +16899,7 @@ Cliquer avec le bouton droit pour un menu contextuel.</translation>
     <message>
         <location line="+8"/>
         <source>https://www.rosegardenmusic.com/tutorials/bug-guidelines.html</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location line="+13"/>
@@ -18243,7 +18243,7 @@ Ceci est un bogue (le programme aurait dû s&apos;arrêter anormalement)</transl
     <message>
         <location line="+2616"/>
         <source>https://www.rosegardenmusic.com/tutorials/bug-guidelines.html</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location line="+247"/>
@@ -20949,7 +20949,7 @@ Souhaitez vous le faire maintenant ?</translation>
     <message>
         <location line="+8"/>
         <source>https://www.rosegardenmusic.com/tutorials/bug-guidelines.html</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location line="+446"/>
@@ -21029,7 +21029,7 @@ Voulez-vous l&apos;ouvrir ?</translation>
     <message>
         <location line="+661"/>
         <source>Clear recent files menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear recent files menu</translation>
     </message>
     <message>
         <location line="+528"/>
@@ -22355,7 +22355,7 @@ Si d&apos;autres applications sont actuellement en fonctionnement, les arrêter 
     <message>
         <location line="+5"/>
         <source>&lt;p&gt;Rosegarden has been compiled without jack support.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Rosegarden a été compilé sans prise en charge de JACK.&lt;/p&gt;</translation>
     </message>
     <message>
         <location line="-255"/>
