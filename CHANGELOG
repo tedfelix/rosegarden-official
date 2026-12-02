@@ -41,8 +41,6 @@ Included in this release...
   * notation: Make segment label text consistent across all editors.
     Feature Request #544.  [e51ddf7935]
 
-  Stopped at [6ef84491bd].
-
 ===== New Features =====
 
   * control-rulers: Enable auto-scroll for rubber band selection.
@@ -51,6 +49,14 @@ Included in this release...
     Feature Request #545.  [5f8d9694e4]  [f3b708aead]
   * MRU: Added a clear option to recent files menu.  Bug #1791.
     [aabfa2fd66]  [40ef883b76]
+  * translations: Translations updated for Polish, French, German,
+    Catalan, Czech, Spanish, Finnish, Italian, Portuguese, Russian,
+    and Chinese.
+
+===== Known Issues =====
+
+  * notation: Rosegarden may crash when deleting linked segments with
+    notation up.  Bug #1807.
 
 
 ====== ROSEGARDEN 26.06 RELEASED ======

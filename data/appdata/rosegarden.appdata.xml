@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright 2018-2025 Rosegarden development team -->
+<!-- Copyright 2018-2026 Rosegarden development team -->
 <component type="desktop">
     <id>com.rosegardenmusic.rosegarden</id>
     <provides>
@@ -61,6 +61,45 @@
     </categories>
 
     <releases>
+
+      <release type="stable" version="26.12" date="2026-12-02">
+        <url>https://rosegardenmusic.com/wiki/dev:26.12</url>
+        <description>
+          <p>This version includes the following bug fixes:</p>
+          <ul>
+            <li>lilypond: Fix grace note beaming.  github PR #51.  [9e7a6d885b] [8d85fab2a3]  [ca4e740438]</li>
+            <li>notation: Fix grace note durations.  Bug #1779.  [135593d00e]</li>
+            <li>sequencer: Fix tied note beyond segment end with repeats.  Bug #1780.  [abca0d2605]</li>
+            <li>composition: Fix observer warnings.  Bug #1783.  [4ad74a293f]</li>
+            <li>ControlBlock: Fix no sound after MusicXML merge.  Bug #1785.    [8d01d04364]  [e338ad4e4d]  [d87fc08615]</li>
+            <li>merge: Allow for undo after file merge.  Bug #1784.  [eb0acfe442]</li>
+            <li>LoopRuler: Avoid null loop.  Bug #1788.  [2b87cd8e89]  [0b6ddc1c08]</li>
+            <li>Notation: Fix notation always opening with draw tool selected.  Bug #1790.  [5ca89911cc]</li>
+            <li>Audio: Fix audio delay when unmuting tracks during play.  Bug #1792.  [baea841aa0]  [ab032b1b49]</li>
+            <li>Rescale: Fix issues with growing and shrinking notes.  Bug #1793.  [27747a2a68]  [00605c857d]</li>
+            <li>Notation: Fix crash when undoing a raising/lowering of notes.  Bug #1794.  [a52124e519]</li>
+            <li>TimeDialog: Ensure focus is on the OK button.  Bug #1749.  [73564597b0]</li>
+            <li>cmake: Use target_compile_definitions().  Bug #1746.  [938738abf4]</li>
+            <li>MainWindow: Set selection When resizing a segment.  Bug #1799.  [afa2818d3d]</li>
+            <li>help: Fix bug guidelines links in help menus.  Bug #1801.  [2168201c19]</li>
+            <li>notation: Fix hang when navigating between staves.  Feature Request #544.  [e51ddf7935]</li>
+            <li>notation: Make segment label text consistent across all editors.  Feature Request #544.  [e51ddf7935]</li>
+          </ul>
+
+          <p>This version adds the following new features:</p>
+          <ul>
+            <li>control-rulers: Enable auto-scroll for rubber band selection.  [de3664bd09]</li>
+            <li>debug: Better debug logging with file and line number.  Feature Request #545.  [5f8d9694e4]  [f3b708aead]</li>
+            <li>MRU: Added a clear option to recent files menu.  Bug #1791.  [aabfa2fd66]  [40ef883b76]</li>
+            <li>translations: Translations updated for Polish, French, German, Catalan, Czech, Spanish, Finnish, Italian, Portuguese, Russian, and Chinese.</li>
+          </ul>
+
+          <p>This version has one known issue:</p>
+          <ul>
+            <li>notation: Rosegarden may crash when deleting linked segments with notation up.  Bug #1807.</li>
+          </ul>
+        </description>
+      </release>
 
       <release type="stable" version="26.06" date="2026-06-03">
         <url>https://rosegardenmusic.com/wiki/dev:26.06</url>
