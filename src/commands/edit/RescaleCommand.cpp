@@ -137,20 +137,13 @@ RescaleCommand::modifySegment()
 #if 0
     // Bug #1793
     //
-    // Removing this but leaving it in for future reference.  It sure would
-    // be nice to normalize rests, tie notes at barlines, and auto-beam after
-    // this, but I think we need to leave all that up to the user for now.
-    //
     // This was removed for Bug #1793 where we noticed that using Adjust >
     // Rescale > Stretch or Squash with "Adjust times of following events..."
     // checked, the size of the Segment was modified (here) and could not be
-    // undone.  This is because this modifies the size of the Segment prior to
-    // BasicCommand seeing it and being able to work its magic.  Changing the
-    // begin or end time of a Segment in modifySegment() is prohibited.
+    // undone.  Removing this fixed it, but we aren't 100% sure why.
     //
-    // We could add a "clean up notation" feature to BasicCommand that derivers
-    // could request by setting a bool.  Then BasicCommand would perform a
-    // normalize/tie/auto-beam/... at the right moment.
+    // Why was this call here?  Does removing it introduce a new bug that we've
+    // not detected yet?
 
     RG_DEBUG << "modifySegment" << m_closeGap << diff << startTime <<
         segment.getEndMarkerTime();
@@ -158,9 +151,12 @@ RescaleCommand::modifySegment()
         segment.setEndMarkerTime(startTime +
                                  rescale(segment.getEndMarkerTime() - startTime));
     }
+#endif
+
+    RG_DEBUG << "modifySegment(): getEndTime() =" << getEndTime();
 
     segment.normalizeRests(getStartTime(), getEndTime());
-#endif
 }
+
 
 }
