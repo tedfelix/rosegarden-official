@@ -19,6 +19,7 @@
 
 #include <QtGlobal>
 #include <vector>
+#include <signal.h>
 
 namespace Rosegarden
 {
@@ -72,21 +73,38 @@ public:
      * observer can clear these refresh flags without affecting other
      * observers.
      */
-    unsigned int getNewRefreshStatusId();
+    unsigned getNewRefreshStatusId();
 
     /// Returns the number of observers.
-    size_t size() const { return m_refreshStatuses.size(); }
+    size_t size() const  { return m_refreshStatuses.size(); }
 
     /// Returns the refresh status object for a particular observer.
     /**
      * Observers can set or clear the flags via the reference that is
      * returned.
      */
-    RS& getRefreshStatus(unsigned int id)
+    RS &getRefreshStatus(unsigned id)
     {
-        Q_ASSERT_X(id < m_refreshStatuses.size(),
-                   "RefreshStatusArray::getRefreshStatus()",
-                   "ID out of bounds");
+        if (id >= m_refreshStatuses.size()) {
+            RG_WARNING << "getRefreshStatus(): ID out of bounds:" << id;
+
+#ifndef NDEBUG
+            // Get ASAN's attention and produce a backtrace.
+            raise(SIGSEGV);
+#endif
+
+            // Not helpful.  Just aborts the program and there's no chance
+            // of getting a backtrace.
+            //Q_ASSERT_X(false,
+            //           "RefreshStatusArray::getRefreshStatus()",
+            //           "ID out of bounds");
+
+            // Gotta return something.
+            static RS rsDefault;
+            // Make sure it's still defaulted.
+            rsDefault = RS();
+            return rsDefault;
+        }
 
         return m_refreshStatuses[id];
     }
