@@ -66,9 +66,10 @@ public:
     void setNotationWidget(NotationWidget *w);
     void setStaffs(RosegardenDocument *document, std::vector<Segment *> segments);
 
+    // ??? rename: createRepeats()
     void createClonesFromRepeatedSegments();
 
-    std::vector<NotationStaff *> *getStaffs() { return &m_staffs; }
+    const std::vector<NotationStaff *> *getStaffs() const  { return &m_staffs; }
 
     /** Returns the total number of staffs irrespective of whether they are
       * visible individually or not.  This may return a number higher than the
@@ -315,10 +316,15 @@ private:
     NotePixmapFactory *m_notePixmapFactory; // I own this
     NotePixmapFactory *m_notePixmapFactorySmall; // I own this
 
+    /// Segments we are displaying.
     std::vector<Segment *> m_externalSegments; // I do not own these
+    /// Repeated segments.
+    /**
+     * ??? rename: m_repeats
+     */
     std::vector<Segment *> m_clones; // I own these
-    std::vector<Segment *> m_segments; // The concatenation of m_clones
-                                       // and m_externalSegments
+    /// The concatenation of m_clones and m_externalSegments.
+    std::vector<Segment *> m_segments;
     std::vector<NotationStaff *> m_staffs; // I own these
 
     ClefKeyContext *m_clefKeyContext; // I own this
@@ -394,6 +400,9 @@ private:
     QString m_highlightMode;
 
     EventWithSegmentMap m_additionalPreviewEvents;
+
+    // DEBUG
+    void dumpStaffs();
 };
 
 }

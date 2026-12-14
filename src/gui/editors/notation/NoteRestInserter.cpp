@@ -566,8 +566,8 @@ NoteRestInserter::computeLocationAndPreview(const NotationMouseEvent *e,
                                             bool play)
 {
     // check for valid staffs
-    std::vector<NotationStaff *>* allStaffs = m_scene->getStaffs();
-    std::vector<NotationStaff *>::iterator staffIter =
+    const std::vector<NotationStaff *> *allStaffs = m_scene->getStaffs();
+    std::vector<NotationStaff *>::const_iterator staffIter =
         std::find(allStaffs->begin(), allStaffs->end(), e->staff);
     if (staffIter == allStaffs->end()) return false;
     if (m_clickStaff != nullptr) {

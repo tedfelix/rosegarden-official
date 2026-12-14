@@ -1410,7 +1410,7 @@ NotationView::slotUpdateMenuStates()
 
     // * Multiple staffs - this can change through eg. add layer
 
-    RG_DEBUG << "segment size" << m_segments.size();
+    RG_DEBUG << "slotUpdateMenuStates(): segment size" << m_segments.size();
     if (m_segments.size() > 1) {
         enterActionState("have_multiple_staffs");
     } else {
@@ -3996,9 +3996,7 @@ NotationView::slotLoopChanged()
 void
 NotationView::slotRegenerateScene()
 {
-    NOTATION_DEBUG << "NotationView::slotRegenerateScene: "
-                   << m_notationWidget->getScene()->getSegmentsDeleted()->size()
-                   << " segments deleted";
+    RG_DEBUG << "slotRegenerateScene():" << m_notationWidget->getScene()->getSegmentsDeleted()->size() << "segments deleted";
 
     // first remove headers to clean up observers
     m_notationWidget->removeHeaders();
@@ -4021,7 +4019,7 @@ NotationView::slotRegenerateScene()
         if (m_notationWidget->getScene()->isSceneEmpty()) {
             // All segments have been removed : don't regenerate anything
             // but close the editor.
-            NOTATION_DEBUG << "NotationView::slotSceneDeleted";
+            RG_DEBUG << "slotRegenerateScene(): Scene is empty.";
 
             close();
             return;
@@ -4036,10 +4034,7 @@ NotationView::slotRegenerateScene()
                 i != m_segments.end(); ++i) {
                 if (*isd == *i) {
                     m_segments.erase(i);
-                    NOTATION_DEBUG << "NotationView::slotRegenerateScene:"
-                                    " Erased segment from vector, have "
-                                << m_segments.size() << " segment(s) remaining"
-                               ;
+                    RG_DEBUG << "slotRegenerateScene(): Erased segment from vector, have" << m_segments.size() << "segment(s) remaining";
                     break;
                 }
             }

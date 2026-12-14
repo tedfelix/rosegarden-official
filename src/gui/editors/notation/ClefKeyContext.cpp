@@ -83,9 +83,9 @@ ClefKeyContext::setSegments(NotationScene *scene)
     // here: in such case, some clef/key are dropped and displayed notation
     // will be wrong. (With inconsistancies, notation is always wrong).
 
-    std::vector<NotationStaff *> *staffs = scene->getStaffs();
+    const std::vector<NotationStaff *> *staffs = scene->getStaffs();
 
-    std::vector<NotationStaff *>::iterator staffsIt;
+    std::vector<NotationStaff *>::const_iterator staffsIt;
     for (staffsIt = staffs->begin(); staffsIt != staffs->end(); ++staffsIt) {
         TrackId trackId = (*staffsIt)->getSegment().getTrack();
         // RG_DEBUG << "Track=" << trackId << "\n";
